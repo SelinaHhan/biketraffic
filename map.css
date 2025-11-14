@@ -1,0 +1,124 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Header with title and time filter */
+  header {
+    display: flex;
+    gap: 1em;
+    align-items: baseline;
+    padding: 1em;
+    background: white;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  header h1 {
+    margin: 0;
+    font-size: 1.5em;
+  }
+  
+  header label {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.9em;
+  }
+  
+  header label > div {
+    min-width: 100px;
+  }
+  
+  #selected-time,
+  #any-time {
+    display: block;
+    font-weight: bold;
+  }
+  
+  #any-time {
+    color: #666;
+    font-style: italic;
+  }
+  
+  /* Map container */
+  #map {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0; /* Important for flexbox */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* SVG overlay on map */
+  #map svg {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  
+  /* Station circles */
+  #map circle,
+  .legend > div {
+    --color-departures: steelblue;
+    --color-arrivals: darkorange;
+    --color: color-mix(
+      in oklch,
+      var(--color-departures) calc(100% * var(--departure-ratio)),
+      var(--color-arrivals)
+    );
+    fill: var(--color);
+  }
+  
+  #map circle {
+    stroke: white;
+    stroke-width: 1;
+    fill-opacity: 0.6;
+    pointer-events: auto;
+    transition: r 0.25s ease;
+  }
+  
+  #map circle:hover {
+    fill-opacity: 0.9;
+    stroke-width: 2;
+  }
+  
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    padding: 1em;
+    background: white;
+    border-top: 1px solid #ddd;
+  }
+  
+  .legend strong {
+    margin-right: 0.5em;
+  }
+  
+  .legend > div {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 0.85em;
+  }
+  
+  .legend > div::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color);
+    border: 1px solid white;
+  }
